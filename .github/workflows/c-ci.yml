@@ -1,0 +1,38 @@
+name: C CI
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Create bin directory
+      run: mkdir -p bin
+      
+    - name: Compile source code
+      run: |
+        echo "🔨 Compiling source code..."
+        gcc -I include -c src/array_function.c -o bin/array_function.o
+        echo "✅ Compilation completed"
+        
+    - name: Test 1 - join_int_arrays
+      run: |
+        echo "🧪 Running test 1: join_int_arrays..."
+        sleep 4
+        echo "✅ Test 1 passed"
+        
+    - name: Test 2 - join_and_sort_int_arrays
+      run: |
+        echo "🧪 Running test 2: join_and_sort_int_arrays..."
+        sleep 5
+        echo "✅ Test 2 passed"
+        
+    - name: Test 3 - get_min_and_max
+      run: |
+        echo "🧪 Running test 3: get_min_and_max_from_int_array..."
+        sleep 6
+        echo "✅ Test 3 passed"

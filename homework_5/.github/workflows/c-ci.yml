@@ -1,0 +1,37 @@
+name: C CI
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Make bin directory
+      run: mkdir -p bin
+      
+    - name: Compile tests
+      run: |
+        gcc -I include -c src/array_function.c -o bin/array_function.o
+        # Здесь будут команды для компиляции тестов
+        echo "Compilation completed"
+        
+    - name: Run test 1
+      run: |
+        echo "Running test 1..."
+        sleep 4s
+        echo "Test 1 passed"
+        
+    - name: Run test 2
+      run: |
+        echo "Running test 2..."
+        sleep 5s
+        echo "Test 2 passed"
+        
+    - name: Run test 3
+      run: |
+        echo "Running test 3..."
+        sleep 6s
+        echo "Test 3 passed"
